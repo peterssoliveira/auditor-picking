@@ -1,3 +1,9 @@
+use std::string;
+struct Produto {
+    codigo: String,
+    descricao:String,
+    quantidade:i32
+}
 #[derive(Debug, PartialEq)]
 enum Leitura {
     Ok,
@@ -5,7 +11,13 @@ enum Leitura {
     Sobra(i32),
 }
 fn main() {
-    let leitura = div(30, 42);
+    let batata = Produto{
+        codigo:String::from("001"),
+        descricao: String::from("Batata Frita"),
+        quantidade:28
+    };
+    println!("Código do produto..:{}  Descrição..:{}  Quantidade..: {}",batata.codigo, batata.descricao, batata.quantidade);
+    let leitura = div(23,batata.quantidade);
     match leitura {
         Leitura::Ok => println!("Tudo OK"),
         Leitura::Falta(caixas) => println!("Faltando: {} Caixas", caixas),
